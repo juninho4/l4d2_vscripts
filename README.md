@@ -54,4 +54,4 @@ If you discover a bug or have an idea for improving one of the addons, feel free
 
 ---
 
-Thanks to the Left 4 Dead 2 modding community for documenting VScript behavior, sharing knowledge, and creating tools that make mod development possible. The Steam Workshop has been a central place for sharing and distributing L4D2 addons since Valve introduced Workshop support for the game. :contentReference[oaicite:0]{index=0}
+Thanks to the Left 4 Dead 2 modding community for documenting VScript behavior, sharing knowledge, and creating tools that make mod development possible.
