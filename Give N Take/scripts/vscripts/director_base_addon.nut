@@ -1,0 +1,1 @@
+IncludeScript("interneted_gnt2", getroottable());

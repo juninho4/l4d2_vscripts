@@ -1,0 +1,9 @@
+ "AddonInfo"
+{
+     addonSteamAppID         550 //L4D2 Don't Change
+     addontitle              "Damage report for Survival" //Name for Addon Menu
+     addonversion            1
+     addonauthor             "Interneted"
+     addonauthorSteamID      "AUTHOT_STEAM_ID" //Optional. the number of your steam profile URL
+     addonDescription        "Damage report for Survival"
+}
