@@ -160,7 +160,7 @@ Interneted_RelentlessWitch <-
             // Cannot find target, find another random alive survivor.
             condition = @(survivor) (survivor.IsValid() && survivor.IsSurvivor() && !survivor.IsDying() && !survivor.IsDead())
             survivor = GetTargetSurvivor(witch, condition);
-            if(survivor != null)
+			if(survivor != null)
             {
                 scope.interneted_relentwitch_retarget <- survivor;
                 RWReset(witch); return;
@@ -307,7 +307,9 @@ Interneted_RelentlessWitch <-
         }
     }
 
-    // Subsequent startles will not fire this event, after a lot of tests.
+    // Subsequent startles will fire this event.
+	// * if the target does not exist or dead, this event will not fire.
+	// * the witch will behave as it hasn't been startled yet, but with startled animation.
     function OnGameEvent_witch_harasser_set(params)
     {
         if("witchid" in params && "userid" in params)
@@ -318,9 +320,16 @@ Interneted_RelentlessWitch <-
             if(!witch.IsValid() || !survivor.IsValid()) { return; }
             if(witch.GetClassname() == "witch" && witch.ValidateScriptScope() && survivor.IsSurvivor())
             {
-                local scope = witch.GetScriptScope();
-                scope.interneted_relentwitch_startled <- true;
-                scope.interneted_relentwitch_target <- survivor;
+				if(!NavCheck(witch, survivor)) // 27/07/2026 UPDATE
+				{
+					ValidateEventParams({ userid = params.userid, attackerentid = params.witchid });
+				}
+				else
+				{
+					local scope = witch.GetScriptScope();
+					scope.interneted_relentwitch_startled <- true;
+					scope.interneted_relentwitch_target <- survivor;
+				}
             }
         }
     }
