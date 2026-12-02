@@ -384,7 +384,7 @@ if(!("Interneted_ResponseHook" in getroottable()))
 		local health_cabinets = [];
 		for(local prop; prop = Entities.FindByClassname(prop, "prop_health_cabinet");)
 		{
-			if(prop.IsValid() && NetProps.GetPropInt(prop, "m_iGoalSequence") == 1)
+			if(prop.IsValid() && NetProps.GetPropInt(prop, "m_isUsed") == 1)
 			{
 				health_cabinets.append([prop, NetProps.GetPropInt(prop, "m_CollisionGroup")]);
 				NetProps.SetPropInt(prop, "m_CollisionGroup", 10);
@@ -595,7 +595,7 @@ if(!("Interneted_ResponseHook" in getroottable()))
 
 	function HintMarkerWithContext(player, concepts)
 	{
-		local fov = PI / 8.0; // 22.5 deg
+		local fov = 0.392699; // 22.5 deg / PI/8
 		local idx = concepts[0];
 		local eye_pos = player.EyePosition();
 		local marked = RULE_NAME + "_marked";
@@ -766,7 +766,7 @@ if(!("Interneted_ResponseHook" in getroottable()))
 		}
 		if(Settings.InfectedMarker.enable > 0 && (Settings.InfectedMarker.si_flag & 64) > 0) { classnames.append("witch"); }
 
-		local fov = PI / 10.0; // 18 deg
+		local fov = 0.314159; // 18 deg / PI/10
 		local ent = null;
 		local pos = null;
 
